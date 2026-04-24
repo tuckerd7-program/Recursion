@@ -5,7 +5,24 @@
 using namespace std;
 
 // TODO: Create a recursive function to enumerate all permutations of the itemlist
-void PrintPermutations(const vector<string> &inPermList, const vector<string> inItemList) {
+void PrintPermutations(const vector<string> &inPermList, const vector<string> &inItemList) {
+	if (inItemList.size() == 0) {
+           for (auto item: inPermList) {
+               cout << item << " ";
+           }
+           cout << endl;
+        }
+        else {
+           for (int idx=0; idx<inItemList.size(); idx++) {
+              vector<string> tmpPermList(inPermList);
+              vector<string> tmpItemList(inItemList);
+           //add the idx item to the perm list
+       	      tmpPermList.push_back(inItemList[idx]);
+          //remove that name from the namelist ( erase () method.. it needs iterators)
+              tmpItemList.erase(tmpItemList.begin() + idx);
+              PrintPermutations(tmpPermList, tmpItemList);
+            }
+        }
 }
 
 
